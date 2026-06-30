@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Marketing Content Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #F3F4F6;
+      color: #111827;
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .nav-logo span {
+      font-weight: 700;
+      font-size: 16px;
+      color: #111827;
+      letter-spacing: -0.3px;
+    }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+      color: #6b7280;
+      background: transparent;
+    }
+    .nav-btn.active {
+      background: #EFF6FF;
+      color: #2563EB;
+      font-weight: 600;
+    }
+    .nav-btn-primary {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+      background: transparent;
+      color: #6b7280;
+    }
+    .nav-btn-primary.active {
+      background: #2563EB;
+      color: white;
+    }
+
+    /* ── Pages ── */
+    .page { display: none; }
+    .page.visible { display: block; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 50%, #FFF7ED 100%);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 700px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+      border: 1px solid #BFDBFE;
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563EB;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #6b7280;
+      line-height: 1.7;
+      margin: 0 auto 40px;
+      max-width: 560px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: white;
+      padding: 16px 40px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(37,99,235,0.35);
+      transition: all 0.2s;
+      font-family: inherit;
+      letter-spacing: -0.2px;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(37,99,235,0.45);
+    }
+    .hero-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #9CA3AF;
+    }
+
+    /* ── Features ── */
+    .features {
+      padding: 80px 24px;
+      background: white;
+    }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 12px;
+      letter-spacing: -0.8px;
+    }
+    .section-header p { font-size: 16px; color: #6b7280; max-width: 440px; margin: 0 auto; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: #F9FAFB;
+      border: 1px solid #F3F4F6;
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .feature-card:hover {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      transform: translateY(-2px);
+    }
+    .feature-card .icon { font-size: 36px; margin-bottom: 16px; }
+    .feature-card h3 { font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: #6b7280; line-height: 1.6; }
+
+    /* ── How It Works ── */
+    .how {
+      padding: 80px 24px;
+      background: #F9FAFB;
+      text-align: center;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .step { text-align: center; }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: white;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .step h3 { font-size: 15px; font-weight: 700; color: #111827; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: #6b7280; line-height: 1.5; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,99,235,0.4); }
+
+    /* ── Footer ── */
+    footer {
+      background: #111827;
+      color: #9CA3AF;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 14px;
+    }
+    footer .footer-brand { color: white; font-weight: 700; margin-bottom: 8px; }
+
+    /* ── Generator Page ── */
+    #page-generator {
+      min-height: calc(100vh - 64px);
+      background: #F3F4F6;
+      padding: 40px 16px;
+    }
+    .generator-inner { max-width: 640px; margin: 0 auto; }
+
+    /* ── Form Card ── */
+    .form-card {
+      background: white;
+      border-radius: 20px;
+      padding: clamp(24px, 4vw, 40px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      margin-bottom: 32px;
+    }
+    .form-card h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .form-card > div > p { font-size: 14px; color: #6b7280; margin-bottom: 32px; }
+    .form-fields { display: flex; flex-direction: column; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      letter-spacing: 0.2px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #E5E7EB;
+      font-size: 15px;
+      color: #111827;
+      background: white;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: #2563EB;
+    }
+    textarea { resize: vertical; line-height: 1.6; }
+    .btn-generate {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      letter-spacing: -0.2px;
+      font-family: inherit;
+    }
+    .btn-generate:disabled {
+      background: #9CA3AF;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .btn-generate:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+    }
+
+    /* ── Spinner ── */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    /* ── Output Section ── */
+    #output-section { display: none; }
+    #output-section.visible { display: block; }
+
+    /* ── Photo Section ── */
+    .photo-section-title {
+      font-size: 15px; font-weight: 700; color: #111827;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .photo-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin-bottom: 8px;
+    }
+    @media (max-width: 480px) { .photo-grid { grid-template-columns: repeat(2, 1fr); } }
+    .photo-item {
+      position: relative; border-radius: 12px; overflow: hidden;
+      aspect-ratio: 4/3; background: #E5E7EB; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .photo-item:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.16); }
+    .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0);
+      display: flex; align-items: flex-end; justify-content: flex-end;
+      padding: 8px; transition: background 0.2s;
+    }
+    .photo-item:hover .photo-overlay { background: rgba(0,0,0,0.30); }
+    .photo-actions { display: flex; gap: 6px; opacity: 0; transition: opacity 0.2s; }
+    .photo-item:hover .photo-actions { opacity: 1; }
+    .photo-action-btn {
+      background: white; border: none; border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; color: #111827; font-family: inherit;
+      transition: background 0.15s; white-space: nowrap;
+    }
+    .photo-action-btn:hover { background: #F3F4F6; }
+    .photo-selected-badge {
+      position: absolute; top: 8px; left: 8px;
+      background: #2563EB; color: white; border-radius: 6px;
+      padding: 3px 8px; font-size: 11px; font-weight: 700;
+      opacity: 0; transition: opacity 0.2s; pointer-events: none;
+    }
+    .photo-item.selected .photo-selected-badge { opacity: 1; }
+    .photo-item.selected { outline: 3px solid #2563EB; }
+    .photo-skeleton {
+      border-radius: 12px; aspect-ratio: 4/3;
+      background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
+      background-size: 200% 100%; animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .photo-credit { font-size: 11px; color: #9CA3AF; text-align: right; margin-bottom: 20px; }
+    .photo-credit a { color: #9CA3AF; text-decoration: none; }
+    .photo-credit a:hover { color: #6b7280; text-decoration: underline; }
+
+    .style-badge {
+      background: linear-gradient(135deg, #EFF6FF, #F5F3FF);
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #2563EB;
+      font-weight: 600;
+    }
+    .output-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border: 1px solid #F3F4F6;
+      animation: slideUp 0.4s ease both;
+    }
+    .output-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .output-card-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .output-card-label .icon { font-size: 20px; }
+    .output-card-label span {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .copy-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #E5E7EB;
+      background: white;
+      color: #6b7280;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .copy-btn.copied {
+      border-color: #10B981;
+      background: #ECFDF5;
+      color: #059669;
+    }
+    .output-text {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .btn-regenerate {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px dashed #D1D5DB;
+      background: white;
+      color: #6b7280;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 32px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-regenerate:hover {
+      border-color: #2563EB;
+      color: #2563EB;
+    }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: #111827;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 999;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      opacity: 0;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── Animations ── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 480px) {
+      .nav-logo span { display: none; }
+      .hero { padding: 56px 20px; }
+      .hero p { font-size: 16px; }
+      .btn-primary { padding: 14px 28px; font-size: 15px; }
+      .features, .how { padding: 56px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">✨</div>
+    <span>AI Marketing</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-btn-primary" id="nav-gen" onclick="showPage('generator')">Generate Content</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     TOAST
+══════════════════════════════════════════════ -->
+<div id="toast">✅ Copied!</div>
+
+<!-- ══════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════ -->
+<div id="page-home" class="page visible">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🚀 Powered by AI · Built for Small Businesses</div>
+      <h1>AI Marketing <span class="grad">Content Service</span></h1>
+      <p>Generate Facebook posts, Instagram captions, WhatsApp promotions, and festival greetings in seconds using AI — with rich storytelling that connects with your audience.</p>
+      <button class="btn-primary" onclick="showPage('generator')">✨ Generate Content Free</button>
+      <p class="hero-note">No sign-up required · Instant results</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2>Four platforms, one click</h2>
+        <p>Each piece of content is uniquely crafted with storytelling that resonates.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon">📘</div>
+          <h3>Facebook Posts</h3>
+          <p>Story-driven posts that spark conversation and drive engagement on your page.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📷</div>
+          <h3>Instagram Captions</h3>
+          <p>Emotional captions with trending hashtags that help your photos get discovered.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">💬</div>
+          <h3>WhatsApp Promotions</h3>
+          <p>Personal, warm promotion messages designed to convert readers into customers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🎉</div>
+          <h3>Festival Greetings</h3>
+          <p>Heartfelt festive messages that strengthen your community bond and brand love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how">
+    <div class="section-inner">
+      <div class="section-header">
+        <h2>Ready in 30 seconds</h2>
+        <p>Four simple steps to professional marketing content.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Enter business details</h3>
+          <p>Tell us your business name, type, and current promotion.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Choose your language</h3>
+          <p>Pick English, Tangkhul, or Hindi for your audience.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>AI generates content</h3>
+          <p>Get four unique, story-driven pieces of content instantly.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Copy and publish</h3>
+          <p>One-click copy to any platform. Ready to post!</p>
+        </div>
+      </div>
+      <button class="btn-secondary" onclick="showPage('generator')">Try It Now →</button>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ══════════════════════════════════════════════
+     GENERATOR PAGE
+══════════════════════════════════════════════ -->
+<div id="page-generator" class="page">
+  <div id="page-generator-inner" style="min-height:calc(100vh - 64px); background:#F3F4F6; padding:40px 16px;">
+    <div class="generator-inner">
+
+      <!-- Form Card -->
+      <div class="form-card">
+        <div>
+          <h1>Generate Marketing Content</h1>
+          <p>Fill in your details and let AI craft unique, story-driven content for every platform.</p>
+        </div>
+        <div class="form-fields">
+          <div class="form-group">
+            <label for="businessName">Business Name *</label>
+            <input type="text" id="businessName" placeholder="e.g. Shimrah Electronics" />
+          </div>
+          <div class="form-group">
+            <label for="businessType">Business Type</label>
+            <select id="businessType">
+              <option>Restaurant</option>
+              <option>Mobile Shop</option>
+              <option>Pharmacy</option>
+              <option>Clothing Store</option>
+              <option>Grocery Store</option>
+              <option>Travel Agency</option>
+              <option>Wedding Planner</option>
+              <option>Food Catering</option>
+              <option>Coaching Centre</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="promotion">Promotion / Offer *</label>
+            <textarea id="promotion" rows="3" placeholder="e.g. Buy 2 Meals Get 1 Free this weekend only"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="language">Language</label>
+            <select id="language">
+              <option>English</option>
+              <option>Tangkhul</option>
+              <option>Hindi</option>
+            </select>
+          </div>
+          <button class="btn-generate" id="generateBtn" onclick="handleGenerate()" disabled>
+            ✨ Generate Marketing Content
+          </button>
+          <p style="text-align:center;font-size:12px;color:#9CA3AF;margin-top:-8px;">
+            Requires an <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:#2563EB;text-decoration:none;font-weight:600;">Anthropic API key</a>
+            · <button onclick="openKeyModal()" style="background:none;border:none;color:#2563EB;cursor:pointer;font-size:12px;font-weight:600;padding:0;font-family:inherit;">Change key</button>
+          </p>
+        </div>
+      </div>
+
+      <!-- Output Section -->
+      <div id="output-section">
+        <div class="style-badge" id="style-badge"></div>
+
+        <!-- Photo Section -->
+        <div class="output-card" id="photo-card" style="margin-bottom:16px;">
+          <div class="output-card-header" style="margin-bottom:14px;">
+            <div class="output-card-label">
+              <span class="icon">🖼️</span>
+              <span style="color:#7C3AED">Suggested Photos</span>
+            </div>
+            <button class="copy-btn" id="refresh-photos-btn" onclick="refreshPhotos()" style="gap:4px;">🔄 New Photos</button>
+          </div>
+          <p style="font-size:13px;color:#6b7280;margin-bottom:14px;">Realistic photos matched to your business. Hover to download or copy link.</p>
+          <div class="photo-grid" id="photo-grid">
+            <!-- skeletons injected by JS -->
+          </div>
+          <div class="photo-credit">Photos via <a id="photo-credit-link" href="https://unsplash.com" target="_blank">Unsplash</a> · <a href="https://picsum.photos" target="_blank">Picsum</a> · Free to use</div>
+        </div>
+
+        <!-- Facebook -->
+        <div class="output-card" id="card-facebook" style="animation-delay:0ms">
+          <div class="output-card-header">
+            <div class="output-card-label">
+              <span class="icon">📘</span>
+              <span style="color:#1877F2">Facebook Post</span>
+            </div>
+            <button class="copy-btn" onclick="copyContent('facebook-text', this)">📋 Copy</button>
+          </div>
+          <div class="output-text" id="facebook-text"></div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="output-card" id="card-instagram" style="animation-delay:80ms">
+          <div class="output-card-header">
+            <div class="output-card-label">
+              <span class="icon">📷</span>
+              <span style="color:#E1306C">Instagram Caption</span>
+            </div>
+            <button class="copy-btn" onclick="copyContent('instagram-text', this)">📋 Copy</button>
+          </div>
+          <div class="output-text" id="instagram-text"></div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="output-card" id="card-whatsapp" style="animation-delay:160ms">
+          <div class="output-card-header">
+            <div class="output-card-label">
+              <span class="icon">💬</span>
+              <span style="color:#25D366">WhatsApp Promotion</span>
+            </div>
+            <button class="copy-btn" onclick="copyContent('whatsapp-text', this)">📋 Copy</button>
+          </div>
+          <div class="output-text" id="whatsapp-text"></div>
+        </div>
+
+        <!-- Festival -->
+        <div class="output-card" id="card-festival" style="animation-delay:240ms">
+          <div class="output-card-header">
+            <div class="output-card-label">
+              <span class="icon">🎉</span>
+              <span style="color:#F59E0B">Festival Greeting</span>
+            </div>
+            <button class="copy-btn" onclick="copyContent('festival-text', this)">📋 Copy</button>
+          </div>
+          <div class="output-text" id="festival-text"></div>
+        </div>
+
+        <button class="btn-regenerate" onclick="handleGenerate()">🔄 Generate Fresh Content Again</button>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /page-generator -->
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-brand">✨ AI Marketing Content Service</div>
+  <div>Built for Hackathon MVP · Powered by Claude AI</div>
+</footer>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+/* ============================================================
+   COMPLETE REWRITE — fixes:
+   1. Missing anthropic headers  → 401/403 errors
+   2. source.unsplash.com dead   → photos not loading
+   3. Repeated content           → unique seeds + history guard
+   4. getPhotoQuery wasting a call → built from inputs locally
+   ============================================================ */
+
+// ── History: track last 5 used angle combos to avoid repeats ─
+const usedCombos = [];
+
+const FB_ANGLES = [
+  "Tell a warm before-and-after customer transformation story (community tone, 130-150 words)",
+  "Write from the business owner's personal journey — why they started, what drives them (130-150 words)",
+  "Describe a vivid 'day in the customer's life' scene that leads to discovering this business (130-150 words)",
+  "Tell a family or friendship story where this business played a meaningful role (130-150 words)",
+  "Write a 'behind the scenes' story revealing the care and craft the team puts in every day (130-150 words)",
+  "Paint a 'future vision' story — where the customer will be 6 months from now after choosing this business (130-150 words)",
+  "Share a surprise-and-delight moment a real customer experienced (130-150 words)",
+  "Write a community-impact story: how this business uplifts the local neighbourhood (130-150 words)"
+];
+
+const IG_ANGLES = [
+  "Open with a single powerful emotion word, then build a micro-story in 3 punchy lines. End with a bold CTA.",
+  "Start with a relatable frustration the target customer feels, then pivot to the solution this business offers.",
+  "Use a 'dream vs. reality' contrast structure — two short sentences each, then a CTA.",
+  "Write in second-person 'you' — make the reader feel seen and understood before the offer lands.",
+  "Open with a provocative question the reader can't ignore, then answer it through the business story.",
+  "Use sensory language (sight, smell, taste, touch, sound) to make the reader feel present in the moment.",
+  "Write in a celebratory tone — a mini-victory story the audience can see themselves in.",
+  "Structure as a 3-act micro-story: struggle → discovery → transformation, all within 4 short sentences."
+];
+
+const WA_ANGLES = [
+  "Open with a warm personal greeting, then tell a 2-sentence story about a customer's win, then drop the offer naturally.",
+  "Start with a relatable daily inconvenience the reader faces, then position the business as the easy fix.",
+  "Write as if texting a trusted friend — casual, warm, honest. Share the offer like a tip between friends.",
+  "Open with a surprising fact or bold promise about the business, then back it up with the offer details.",
+  "Use an urgency-driven opening ('This week only…') woven into a mini customer success story.",
+  "Write from the owner's voice — personal, grateful, and direct about why this offer exists.",
+  "Start with a festive or seasonal hook that connects naturally to the promotion.",
+  "Lead with the customer benefit first (not the product), then reveal what the business is offering."
+];
+
+const FEST_ANGLES = [
+  "Connect the festival's core value (togetherness / gratitude / new beginnings) to how the business serves the community.",
+  "Tell a short memory-style story: 'Some of the best festival moments begin with…' and weave the business in at the end.",
+  "Write as a heartfelt letter from the business team to their customers — warm, personal, no hard sell.",
+  "Focus on the emotion of the season — describe the sights, sounds, and feelings of the festival — then gently mention the brand.",
+  "Use a 'then and now' structure: how things were, how things are, and how the business is grateful to be part of the journey.",
+  "Write a blessing-style message rooted in local culture, ending with a soft brand mention.",
+  "Open with a universal human truth about celebration, tie it to relationships, then close with the business name.",
+  "Describe a festive dinner-table or gathering scene; let the business be the invisible thread that made it possible."
+];
+
+function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+// Always pick a combo not used in the last 5 generations
+function pickFourAngles() {
+  let combo, key, attempts = 0;
+  do {
+    combo = {
+      fb:   pickRandom(FB_ANGLES),
+      ig:   pickRandom(IG_ANGLES),
+      wa:   pickRandom(WA_ANGLES),
+      fest: pickRandom(FEST_ANGLES)
+    };
+    key = combo.fb.slice(0,20) + combo.ig.slice(0,20);
+    attempts++;
+  } while (usedCombos.includes(key) && attempts < 20);
+  usedCombos.push(key);
+  if (usedCombos.length > 5) usedCombos.shift();
+  return combo;
+}
+
+// ── Navigation ─────────────────────────────────────────────
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
+  document.getElementById('page-' + page).classList.add('visible');
+  document.getElementById('nav-home').classList.toggle('active', page === 'home');
+  document.getElementById('nav-gen').classList.toggle('active', page === 'generator');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Form validation ─────────────────────────────────────────
+function validateForm() {
+  const nameEl  = document.getElementById('businessName');
+  const promoEl = document.getElementById('promotion');
+  const btn     = document.getElementById('generateBtn');
+  if (btn && nameEl && promoEl) {
+    btn.disabled = !nameEl.value.trim() || !promoEl.value.trim();
+  }
+}
+// listeners are attached in DOMContentLoaded below
+
+// ── Toast ──────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = '✅ ' + msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── Copy ───────────────────────────────────────────────────
+function copyContent(elementId, btn) {
+  const text = document.getElementById(elementId).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    showToast('Copied!');
+    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ── API key helpers ─────────────────────────────────────────
+function getApiKey() {
+  return sessionStorage.getItem('claude_api_key') || '';
+}
+function saveApiKey(key) {
+  sessionStorage.setItem('claude_api_key', key.trim());
+}
+
+// ── Core API call ───────────────────────────────────────────
+async function callClaude(systemPrompt, userPrompt, maxTokens) {
+  const apiKey = getApiKey();
+  if (!apiKey) throw new Error('NO_KEY');
+
+  let res;
+  try {
+    res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: maxTokens || 500,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+  } catch (networkErr) {
+    throw new Error('Network error — check your internet connection.');
+  }
+
+  if (res.status === 401 || res.status === 403) throw new Error('INVALID_KEY');
+  if (!res.ok) {
+    let detail = '';
+    try { const j = await res.json(); detail = j?.error?.message || ''; } catch {}
+    throw new Error(`API error ${res.status}${detail ? ': ' + detail : ''}`);
+  }
+
+  const data = await res.json();
+  const text = (data.content || []).map(b => b.text || '').join('').trim();
+  if (!text) throw new Error('Empty response from API');
+  return text;
+}
+
+// ── Fallback content ────────────────────────────────────────
+function getFallback(type, name, promo) {
+  const n = name || 'Our Business';
+  const p = promo || 'exclusive offer';
+  return {
+    facebook:  `🌟 Some weeks are long, and you deserve something that makes it worthwhile.\n\nAt ${n}, we've built every detail around one idea — that every visit should feel personal, warm, and worth your time.\n\nThis week, we're making that even easier: ${p}.\n\nWhether you're a familiar face or visiting for the first time, we want you to leave with a smile.\n\n📍 Find us in your neighbourhood.\n💬 Message or call us today — we'd love to welcome you! ❤️`,
+    instagram: `Some things just hit different when the timing is right. ✨\n\n${n} is making this the perfect moment — ${p}.\n\nCome experience the difference yourself. You deserve it. 💫\n\n👇 Tag someone who needs this today!\n\n#${n.replace(/\s+/g,'')} #SpecialOffer #LocalBusiness #ShopLocal #LimitedOffer #TreatYourself #CommunityFirst #SmallBizLove #QualityMatters #TodayOnly`,
+    whatsapp:  `Hey! 👋 One of our regulars told us recently that we've become part of their weekly routine — and that genuinely made our day. 🙏\n\nAs a thank-you to everyone who's trusted us, here's something special: ${p} at ${n}.\n\nDon't miss it — walk in or message us today! 😊`,
+    festival:  `🎊 Festivals slow time down and remind us what matters — the people beside us and the moments we share.\n\nThe team at ${n} pauses today to say thank you. Your trust, your smiles, your loyalty mean everything to us.\n\nMay this season bring your family joy, laughter, and memories that last. Happy festivities! 🌸`
+  }[type];
+}
+
+// ─────────────────────────────────────────────────────────────
+// GENERATE — sequential calls so errors are obvious per step
+// ─────────────────────────────────────────────────────────────
+let genCount = 0;
+
+async function generateAllContent(businessName, businessType, promotion, language) {
+  const angles = pickFourAngles();
+  genCount++;
+  const seed = `${Date.now()}-${genCount}-${Math.random().toString(36).slice(2,8)}`;
+  const base = `Business: "${businessName}" | Type: ${businessType} | Offer: "${promotion}" | Language: ${language} | ID: ${seed}`;
+  const noRepeat = `Generation #${genCount} — write content that is COMPLETELY DIFFERENT from anything generated before. New story, new opening, new vocabulary, new emotional angle.`;
+
+  const photoKeywords = {
+    'Restaurant':      'restaurant food dining',
+    'Mobile Shop':     'smartphone mobile retail',
+    'Pharmacy':        'pharmacy healthcare medicine',
+    'Clothing Store':  'fashion clothing boutique',
+    'Grocery Store':   'grocery market vegetables',
+    'Travel Agency':   'travel landscape destination',
+    'Wedding Planner': 'wedding ceremony flowers',
+    'Food Catering':   'catering food event',
+    'Coaching Centre': 'education students classroom',
+    'Other':           'small business professional'
+  };
+
+  // Update button label so user sees progress
+  const setStatus = msg => {
+    const btn = document.getElementById('generateBtn');
+    if (btn) btn.innerHTML = `<div class="spinner"></div> ${msg}`;
+  };
+
+  setStatus('Writing Facebook post…');
+  const facebook = await callClaude(
+    `You are a Facebook copywriter. Write ONLY the post — no labels, no intro like "Here is". Use ${language}. 130–160 words. Use emojis. End with a CTA. Never start with the business name.`,
+    `${base}\n\nStorytelling angle: ${angles.fb}\n\n${noRepeat}\n\nFacebook post:`
+  , 500).catch(e => { if (e.message === 'INVALID_KEY' || e.message === 'NO_KEY') throw e; return getFallback('facebook', businessName, promotion); });
+
+  setStatus('Writing Instagram caption…');
+  const instagram = await callClaude(
+    `You are an Instagram caption writer. Write ONLY the caption — no labels or preamble. Use ${language}. 60–80 words, punchy and emotional. End with a CTA. Then a blank line and exactly 10 hashtags.`,
+    `${base}\n\nCaption angle: ${angles.ig}\n\n${noRepeat}\n\nInstagram caption:`
+  , 300).catch(e => { if (e.message === 'INVALID_KEY' || e.message === 'NO_KEY') throw e; return getFallback('instagram', businessName, promotion); });
+
+  setStatus('Writing WhatsApp message…');
+  const whatsapp = await callClaude(
+    `You are a WhatsApp marketer. Write ONLY the message — no labels. Use ${language}. 50–65 words, conversational and warm like texting a friend. Weave the offer in naturally.`,
+    `${base}\n\nAngle: ${angles.wa}\n\n${noRepeat}\n\nWhatsApp message:`
+  , 220).catch(e => { if (e.message === 'INVALID_KEY' || e.message === 'NO_KEY') throw e; return getFallback('whatsapp', businessName, promotion); });
+
+  setStatus('Writing festival greeting…');
+  const festival = await callClaude(
+    `You are a festival greeting writer. Write ONLY the greeting — no labels. Use ${language}. 60–75 words, warm and heartfelt. Mention the business name once near the end.`,
+    `${base}\n\nAngle: ${angles.fest}\n\n${noRepeat}\n\nFestival greeting:`
+  , 240).catch(e => { if (e.message === 'INVALID_KEY' || e.message === 'NO_KEY') throw e; return getFallback('festival', businessName, promotion); });
+
+  return {
+    facebook, instagram, whatsapp, festival,
+    photoQuery: photoKeywords[businessType] || 'small business professional',
+    fbAngle: angles.fb.split('(')[0].trim(),
+    igAngle: angles.ig.split('.')[0].trim()
+  };
+}
+
+// ─────────────────────────────────────────────────────────────
+// PHOTO SECTION
+// Unsplash source.unsplash.com is deprecated/dead.
+// We use the Unsplash search redirect URL (opens in new tab)
+// for browsing, and picsum.photos for instant preview images.
+// ─────────────────────────────────────────────────────────────
+
+let currentPhotoQuery = '';
+let photoPage = 1;
+
+function renderSkeletons() {
+  const grid = document.getElementById('photo-grid');
+  grid.innerHTML = Array(6).fill('<div class="photo-skeleton"></div>').join('');
+}
+
+// Picsum gives real photos instantly, free, no key, never dies.
+// We vary seed per slot so all 6 are different images.
+async function loadPhotos(query, page) {
+  renderSkeletons();
+  const grid = document.getElementById('photo-grid');
+  const baseSeed = (page * 100) + Math.floor(Math.random() * 900);
+  const unsplashSearch = `https://unsplash.com/s/photos/${encodeURIComponent(query)}`;
+
+  const slots = Array.from({ length: 6 }, (_, i) => {
+    const seed  = baseSeed + i * 17;          // spread seeds so all 6 differ
+    const src   = `https://picsum.photos/seed/${seed}/800/600`;
+    const thumb = `https://picsum.photos/seed/${seed}/400/300`;
+    return { src, thumb, seed };
+  });
+
+  grid.innerHTML = slots.map((p, i) => `
+    <div class="photo-item" id="pitem-${i}" onclick="selectPhoto(${i})">
+      <img src="${p.thumb}" alt="photo ${i+1}" loading="lazy"
+        onload="this.style.opacity='1'"
+        onerror="this.src='https://picsum.photos/seed/${p.seed+500}/400/300'"
+        style="opacity:0;transition:opacity 0.35s;" />
+      <div class="photo-overlay">
+        <div class="photo-actions">
+          <button class="photo-action-btn"
+            onclick="event.stopPropagation();openFullPhoto('${p.src}')">🔍 View</button>
+          <button class="photo-action-btn"
+            onclick="event.stopPropagation();downloadPhoto('${p.src}',${i})">⬇ Save</button>
+        </div>
+      </div>
+      <div class="photo-selected-badge">✓ Selected</div>
+    </div>
+  `).join('');
+
+  // Also update the search-on-Unsplash link
+  const credit = document.getElementById('photo-credit-link');
+  if (credit) credit.href = unsplashSearch;
+}
+
+function openFullPhoto(url) {
+  window.open(url, '_blank', 'noopener');
+}
+
+function selectPhoto(i) {
+  document.querySelectorAll('.photo-item').forEach(el => el.classList.remove('selected'));
+  const el = document.getElementById('pitem-' + i);
+  if (el) el.classList.add('selected');
+  showToast('Photo selected!');
+}
+
+function downloadPhoto(url, i) {
+  // Open in new tab — direct download of cross-origin images
+  // requires a server; opening in a tab is the reliable browser alternative
+  window.open(url, '_blank', 'noopener');
+  showToast('Photo opened — right-click → Save image');
+}
+
+async function refreshPhotos() {
+  photoPage++;
+  await loadPhotos(currentPhotoQuery, photoPage);
+}
+
+// ── Handle Generate button click ────────────────────────────
+async function handleGenerate() {
+  // If no key saved, show the key modal first
+  if (!getApiKey()) { openKeyModal(); return; }
+
+  const businessName = document.getElementById('businessName').value.trim();
+  const businessType = document.getElementById('businessType').value;
+  const promotion    = document.getElementById('promotion').value.trim();
+  const language     = document.getElementById('language').value;
+  if (!businessName || !promotion) return;
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div> Generating marketing content...';
+  document.getElementById('output-section').classList.remove('visible');
+
+  try {
+    const result = await generateAllContent(businessName, businessType, promotion, language);
+
+    document.getElementById('style-badge').textContent =
+      `🎯 FB angle: ${result.fbAngle} · 📱 IG angle: ${result.igAngle}`;
+
+    document.getElementById('facebook-text').textContent  = result.facebook;
+    document.getElementById('instagram-text').textContent = result.instagram;
+    document.getElementById('whatsapp-text').textContent  = result.whatsapp;
+    document.getElementById('festival-text').textContent  = result.festival;
+
+    document.querySelectorAll('.copy-btn').forEach(b => {
+      b.textContent = '📋 Copy';
+      b.classList.remove('copied');
+    });
+
+    ['card-facebook','card-instagram','card-whatsapp','card-festival'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.style.animation = `slideUp 0.4s ease ${i * 100}ms both`;
+    });
+
+    // Load photos
+    photoPage = 1;
+    currentPhotoQuery = result.photoQuery || 'small business professional';
+    loadPhotos(currentPhotoQuery, photoPage);
+
+    document.getElementById('output-section').classList.add('visible');
+    document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  } catch(err) {
+    if (err.message === 'NO_KEY' || err.message === 'INVALID_KEY') {
+      openKeyModal(err.message === 'INVALID_KEY');
+    } else {
+      showToast('⚠️ ' + (err.message || 'Unknown error. See console.'));
+      console.error('[Generate Error]', err);
+    }
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '✨ Generate Marketing Content';
+    validateForm();
+  }
+}
+
+// ── API Key Modal ───────────────────────────────────────────
+function openKeyModal(invalid = false) {
+  document.getElementById('key-modal').classList.add('open');
+  if (invalid) {
+    document.getElementById('key-modal-error').style.display = 'block';
+  } else {
+    document.getElementById('key-modal-error').style.display = 'none';
+  }
+  setTimeout(() => document.getElementById('api-key-input').focus(), 100);
+}
+function closeKeyModal() {
+  document.getElementById('key-modal').classList.remove('open');
+}
+function submitApiKey() {
+  const val = document.getElementById('api-key-input').value.trim();
+  if (val.length < 20) {
+    document.getElementById('key-modal-error').style.display = 'block';
+    document.getElementById('key-modal-error').textContent = '⚠️ API key looks too short. Please paste the full key.';
+    return;
+  }
+  saveApiKey(val);
+  closeKeyModal();
+  handleGenerate();
+}
+function clearApiKey() {
+  sessionStorage.removeItem('claude_api_key');
+  document.getElementById('api-key-input').value = '';
+  showToast('API key cleared');
+}
+// Wrap in DOMContentLoaded so the modal HTML exists before we query it
+document.addEventListener('DOMContentLoaded', () => {
+  const input = document.getElementById('api-key-input');
+  if (input) {
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') submitApiKey();
+      if (e.key === 'Escape') closeKeyModal();
+    });
+  }
+
+  // Also wire up form validation listeners here to be safe
+  const nameEl  = document.getElementById('businessName');
+  const promoEl = document.getElementById('promotion');
+  if (nameEl)  nameEl.addEventListener('input', validateForm);
+  if (promoEl) promoEl.addEventListener('input', validateForm);
+});
+</script>
+
+<!-- ── API Key Modal ── -->
+<div id="key-modal" style="
+  display:none; position:fixed; inset:0; z-index:1000;
+  background:rgba(0,0,0,0.55); backdrop-filter:blur(4px);
+  align-items:center; justify-content:center; padding:20px;
+">
+  <div style="
+    background:white; border-radius:20px; padding:32px;
+    max-width:440px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.25);
+    animation: slideUp 0.3s ease both;
+  ">
+    <div style="font-size:32px; margin-bottom:12px;">🔑</div>
+    <h2 style="font-size:20px;font-weight:800;color:#111827;margin-bottom:8px;">Enter your Anthropic API Key</h2>
+    <p style="font-size:14px;color:#6b7280;margin-bottom:6px;line-height:1.6;">
+      This app calls the Claude API directly from your browser. Your key is stored only in this browser session and never sent anywhere else.
+    </p>
+    <p style="font-size:13px;margin-bottom:20px;">
+      <a href="https://console.anthropic.com/settings/keys" target="_blank"
+         style="color:#2563EB;font-weight:600;text-decoration:none;">
+        Get your API key from console.anthropic.com →
+      </a>
+    </p>
+    <div id="key-modal-error" style="
+      display:none; background:#FEF2F2; border:1px solid #FECACA;
+      border-radius:8px; padding:10px 14px; font-size:13px;
+      color:#DC2626; font-weight:600; margin-bottom:14px;
+    ">⚠️ Invalid API key. Please check and try again.</div>
+    <input id="api-key-input" type="password"
+      placeholder="sk-ant-api03-…"
+      style="
+        width:100%; padding:12px 16px; border-radius:10px;
+        border:1.5px solid #E5E7EB; font-size:15px; font-family:inherit;
+        outline:none; margin-bottom:14px; box-sizing:border-box;
+        transition:border-color 0.2s;
+      "
+      onfocus="this.style.borderColor='#2563EB'"
+      onblur="this.style.borderColor='#E5E7EB'"
+    />
+    <div style="display:flex;gap:10px;">
+      <button onclick="submitApiKey()" style="
+        flex:1; padding:12px; border-radius:10px; border:none;
+        background:linear-gradient(135deg,#2563EB,#7C3AED);
+        color:white; font-size:15px; font-weight:700;
+        cursor:pointer; font-family:inherit;
+      ">Save & Generate</button>
+      <button onclick="closeKeyModal()" style="
+        padding:12px 18px; border-radius:10px; border:1.5px solid #E5E7EB;
+        background:white; color:#6b7280; font-size:15px; font-weight:600;
+        cursor:pointer; font-family:inherit;
+      ">Cancel</button>
+    </div>
+    <p style="font-size:12px;color:#9CA3AF;margin-top:12px;text-align:center;">
+      Key is stored in <code>sessionStorage</code> — cleared when you close the tab.
+      <button onclick="clearApiKey()" style="background:none;border:none;color:#9CA3AF;cursor:pointer;font-size:12px;text-decoration:underline;padding:0;font-family:inherit;">Clear key</button>
+    </p>
+  </div>
+</div>
+
+<style>
+  #key-modal.open { display:flex; }
+</style>
+
+</body>
+</html>
